@@ -3,9 +3,9 @@
 
 # Meshi + Sunflower 🐱🌻
 
-![HTML](https://img.shields.io/badge/HTML5-580000?style=for-the-badge&logo=html5&logoColor=F5E6D8)
-![CSS](https://img.shields.io/badge/CSS3-580000?style=for-the-badge&logo=css3&logoColor=F5E6D8)
-![JavaScript](https://img.shields.io/badge/JavaScript-580000?style=for-the-badge&logo=javascript&logoColor=F5E6D8)
+![HTML](https://img.shields.io/badge/HTML5-F5CD63?style=for-the-badge&logo=html5&logoColor=704300)
+![CSS](https://img.shields.io/badge/CSS3-F5CD63?style=for-the-badge&logo=css3&logoColor=704300)
+![JavaScript](https://img.shields.io/badge/JavaScript-F5CD63?style=for-the-badge&logo=javascript&logoColor=704300)
 
 [![CLICK TO ACCESS](https://img.shields.io/badge/CLICK_TO_ACCESS-9B0000?style=for-the-badge&logoColor=F5E6D8)](https://enshanted.github.io/CHEER-UP-MIHO/)
 
@@ -17,9 +17,9 @@ My boyfriend was having a bad day, so I wanted to cheer him up :D
 
 <div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-enshanted-580000?style=for-the-badge&logo=github&logoColor=F5E6D8)](https://github.com/enshanted)
+[![GitHub](https://img.shields.io/badge/GitHub-enshanted-91BF8A?style=for-the-badge&logo=github&logoColor=284B30)](https://github.com/enshanted)
 
-[![Instagram](https://img.shields.io/badge/Instagram-enshanted__-580000?style=for-the-badge&logo=instagram&logoColor=F5E6D8)](https://www.instagram.com/enshanted_/)
+[![Instagram](https://img.shields.io/badge/Instagram-enshanted__-91BF8A?style=for-the-badge&logo=instagram&logoColor=284B30)](https://www.instagram.com/enshanted_/)
 
 </div>
 
