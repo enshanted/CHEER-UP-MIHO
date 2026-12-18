@@ -1,7 +1,7 @@
 
 <div align="center">
 
-# Meshi bringing Sunflower
+# Meshi + Sunflower 🐱🌻
 
 ![HTML](https://img.shields.io/badge/HTML5-580000?style=for-the-badge&logo=html5&logoColor=F5E6D8)
 ![CSS](https://img.shields.io/badge/CSS3-580000?style=for-the-badge&logo=css3&logoColor=F5E6D8)
