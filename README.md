@@ -9,7 +9,7 @@
 
 [![CLICK TO ACCESS](https://img.shields.io/badge/CLICK_TO_ACCESS-9B0000?style=for-the-badge&logoColor=F5E6D8)](https://enshanted.github.io/CHEER-UP-MIHO/)
 
-My boyfriend was having a bad day, so I wanted to cheer him up :D
+My boyfriend was having a bad day, so I wanted to cheer him up with a simple ASCII art using my fav pl (Javascript) :D
 
 </div>
 
