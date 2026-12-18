@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>cheer up my miho &lt;3</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    background: #100d14;
+    font-family: "Courier New", monospace;
+    overflow-x: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* CLICK ME SCREEN */
+
+.opening-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #100d14;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease;
+}
+
+.opening-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.start-button {
+    padding: 12px 25px;
+    background: transparent;
+    border: 1px solid #b77d98;
+    color: #efa4c3;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.start-button:hover {
+    background: #392331;
+    transform: translateY(-3px);
+}
+
+.start-button:active {
+    transform: scale(0.95);
+}
+
+/* WHEN MESHI WALKS IN */
+
+.scene {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    min-height: 100dvh;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.cat-container {
+    position: relative;
+    width: 34ch;
+    font-size: clamp(10px, 2.8vw, 19px);
+    margin-top: 65px;
+    transform: translateX(-110vw);
+}
+
+.cat-container.walking {
+    animation: walk 5s linear forwards;
+}
+
+.cat {
+    color: #e8bd86;
+    font-size: inherit;
+    font-family: inherit;
+    line-height: 1.2;
+    font-weight: bold;
+    white-space: pre;
+    margin: 0;
+}
+
+.meshi-name {
+    position: absolute;
+    top: -45px;
+    left: 35%;
+    color: #efa4c3;
+    font-size: 15px;
+    letter-spacing: 4px;
+    white-space: nowrap;
+}
+
+.eyes {
+    color: #9bd5b1;
+}
+
+.mouth {
+    color: #f3a0bf;
+}
+
+.whiskers {
+    color: #f5e2d5;
+}
+
+/* SUNFLOWER */
+
+.sunflower {
+    position: absolute;
+    top: -0.5em;
+    left: 15.5ch;
+    width: 18ch;
+    transform-origin: 5% 60%;
+    transition: transform 1s ease-in;
+    pointer-events: none;
+}
+
+.sunflower svg {
+    width: 100%;
+    overflow: visible;
+}
+
+.sunflower.drop {
+    transform: translate(2ch, 5em) rotate(18deg);
+}
+
+
+/* LETTER FOR MY ONE AND ONLY BABY */
+
+.message {
+    width: min(100%, 450px);
+    max-height: 0;
+    margin-top: 0;
+    padding: 0 22px;
+    overflow: hidden;
+    background: #430000;
+    color: #F5E6D8;
+    border: 5px double #9B0000;
+    box-shadow: 0 0 20px #58000060;
+    font-size: 13px;
+    line-height: 1.7;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: opacity 1.5s, transform 1.5s;
+}
+
+.message.show {
+    max-height: none;
+    margin-top: 45px;
+    padding: 22px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.message p {
+    margin: 0 0 16px;
+}
+
+.message p:last-child {
+    margin-bottom: 0;
+}
+
+/* REPLAY */
+
+.replay {
+    margin-top: 25px;
+    padding: 9px 16px;
+    background: transparent;
+    border: 1px solid #b77d98;
+    color: #efacc9;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s;
+}
+
+.replay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.replay:hover {
+    background: #392331;
+}
+
+/* SHAN DA GOAT */
+
+.enshanted-credits {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease;
+}
+
+.enshanted-credits.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.enshanted-credits a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #efa4c3;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.enshanted-credits svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.enshanted-credits a:hover {
+    opacity: 0.65;
+    transform: translateY(-2px);
+}
+
+.enshanted-credits a:active {
+    transform: scale(0.95);
+}
+
+.enshanted-credits a:focus-visible,
+.start-button:focus-visible,
+.replay:focus-visible {
+    outline: 1px solid #efa4c3;
+    outline-offset: 5px;
+}
+
+/* ANIMATIONS - walking part ni meshi */
+
+@keyframes walk {
+    from {
+        transform: translateX(-110vw);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes float {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .enshanted-credits {
+        gap: 16px;
+    }
+
+    .enshanted-credits a {
+        font-size: 10px;
+    }
+
+    .enshanted-credits svg {
+        width: 13px;
+        height: 13px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAKAUWI NA -->
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="nakauwi.mp3" type="audio/mpeg">
+</audio>
+
+<div class="opening-screen" id="openingScreen">
+
+    <button class="start-button" id="startBtn">
+        click me ♡
+    </button>
+
+</div>
+
+<div class="scene" id="scene" hidden>
+
+    <div class="cat-container" id="catContainer">
+
+        <div class="meshi-name">♡ meshi ♡</div>
+
+        <pre class="cat" id="cat"></pre>
+
+        <div class="sunflower" id="sunflower">
+
+            <svg viewBox="0 0 200 140">
+
+                <g fill="none"
+                   stroke="#91bf8a"
+                   stroke-width="2.5"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+
+                    <path d="M5 85 L145 60"/>
+
+                    <path d="M65 74 Q40 40 30 55 Q40 75 65 74"/>
+
+                    <path d="M90 70 Q115 100 125 82 Q110 65 90 70"/>
+
+                </g>
+
+                <g id="petals"
+                   transform="translate(145 60)"
+                   fill="none"
+                   stroke="#f5cd63"
+                   stroke-width="2">
+                </g>
+
+                <circle
+                    cx="145"
+                    cy="60"
+                    r="20"
+                    fill="none"
+                    stroke="#c49865"
+                    stroke-width="2"
+                />
+
+                <circle
+                    cx="145"
+                    cy="60"
+                    r="13"
+                    fill="none"
+                    stroke="#c49865"
+                    stroke-width="2"
+                    stroke-dasharray="1 5"
+                />
+
+            </svg>
+
+        </div>
+
+    </div>
+
+    <div class="ground"></div>
+
+    <div class="message" id="message">
+
+        <p>
+            12/18/26
+        </p>
+
+        <p>
+            someday, ititira kita sa bahay na walang sigawan &lt;3 a place you can truly call home rather than just a house :D
+            the kind of place you're always excited to come to after a long, tiring day, not somewhere you want to run away from.
+        </p>
+
+        <p>
+            ik you're super drained, baby and it makes me sad that you're feeling that way. even though i'm not physically there with you, i hope
+            you know that i'm always here for u. hinding hindi po kita iiwan ^ _ ^
+        </p>
+
+        <p>
+            i love u forever. virtual hugs mwehehe i hope this simple program cheers u up. sunflower for u mi luv hehe
+        </p>
+
+        <p>
+            - shan (the person that loves u the most)
+        </p>
+
+    </div>
+
+    <button class="replay" id="replay">
+        ↻ replay
+    </button>
+
+    <!-- SHAN DA GOATZESS -->
+
+    <div class="enshanted-credits" id="creatorCredits">
+
+        <a href="https://github.com/enshanted"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="GitHub">
+
+            <svg viewBox="0 0 24 24"
+                 fill="currentColor"
+                 aria-hidden="true">
+
+                <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.81 2.63 3.27 1.87.1-.73.39-1.23.71-1.51-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.16a10.75 10.75 0 0 1 5.63 0c2.14-1.46 3.08-1.16 3.08-1.16.62 1.55.23 2.7.12 2.98.72.79 1.15 1.8 1.15 3.03 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.18c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/>
+
+            </svg>
+
+            <span>enshanted</span>
+
+        </a>
+
+        <a href="https://www.instagram.com/enshanted_/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Instagram">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 aria-hidden="true">
+
+                <rect x="3"
+                      y="3"
+                      width="18"
+                      height="18"
+                      rx="5"/>
+
+                <circle cx="12"
+                        cy="12"
+                        r="4"/>
+
+                <circle cx="17.5"
+                        cy="6.5"
+                        r="1"
+                        fill="currentColor"
+                        stroke="none"/>
+
+            </svg>
+
+            <span>enshanted_</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const bgMusic = document.getElementById("bgMusic");
+
+const openingScreen = document.getElementById("openingScreen");
+const startBtn = document.getElementById("startBtn");
+const scene = document.getElementById("scene");
+
+const catContainer = document.getElementById("catContainer");
+const cat = document.getElementById("cat");
+const sunflower = document.getElementById("sunflower");
+const message = document.getElementById("message");
+const replay = document.getElementById("replay");
+const petals = document.getElementById("petals");
+const creatorCredits = document.getElementById("creatorCredits");
+
+bgMusic.volume = 0.4;
+
+const svgNS = "http://www.w3.org/2000/svg";
+
+for (let i = 0; i < 12; i++) {
+
+    const petal = document.createElementNS(svgNS, "ellipse");
+
+    petal.setAttribute("cx", "0");
+    petal.setAttribute("cy", "-32");
+    petal.setAttribute("rx", "8");
+    petal.setAttribute("ry", "16");
+    petal.setAttribute("transform", `rotate(${i * 30})`);
+
+    petals.appendChild(petal);
+
+}
+
+/* WALKING MESHI FRAMES */
+
+const walkFrames = [
+
+String.raw`          /\_____/\
+         / <span class="eyes">●</span>   <span class="eyes">●</span> \
+        ( <span class="whiskers">=</span>  <span class="mouth">ω</span>  <span class="whiskers">=</span> )
+  __    /          \
+ /  \__/  ~    ~    \
+ \      ~    ~       |
+  \_________________/
+    / / /     \ \ \
+   (_)(_)     (_)(_)`,
+
+String.raw`          /\_____/\
+         / <span class="eyes">●</span>   <span class="eyes">●</span> \
+        ( <span class="whiskers">=</span>  <span class="mouth">ω</span>  <span class="whiskers">=</span> )
+  __    /          \
+ /  \__/  ~    ~    \
+ \      ~    ~       |
+  \_________________/
+    \ \ \     / / /
+    (_)(_)   (_)(_)`
+
+];
+
+/* SITTING MESHI */
+
+const sittingCat = String.raw`          /\_____/\
+         / <span class="eyes">−</span>   <span class="eyes">−</span> \
+        ( <span class="whiskers">=</span>  <span class="mouth">ω</span>  <span class="whiskers">=</span> )
+        /          \
+       /  ~    ~    \
+      |     ~        |
+  ____|  ~      ~    |
+ /    \              /
+(______\__(__)__(__)/`;
+
+let started = false;
+let walking = null;
+let timers = [];
+
+/* START ANIMATION */
+
+function startAnimation() {
+
+    let frame = 0;
+
+    cat.innerHTML = walkFrames[0];
+
+    catContainer.classList.add("walking");
+
+    walking = setInterval(() => {
+
+        frame = (frame + 1) % walkFrames.length;
+
+        cat.innerHTML = walkFrames[frame];
+
+    }, 220);
+
+    timers.push(setTimeout(() => {
+
+        clearInterval(walking);
+
+        cat.innerHTML = sittingCat;
+
+    }, 5000));
+
+    timers.push(setTimeout(() => {
+
+        sunflower.classList.add("drop");
+
+    }, 5500));
+
+    timers.push(setTimeout(() => {
+
+        message.classList.add("show");
+
+    }, 6700));
+
+    timers.push(setTimeout(() => {
+
+        replay.classList.add("show");
+
+        creatorCredits.classList.add("show");
+
+    }, 8500));
+
+}
+
+/* CLICK ME BUTTON */
+
+startBtn.addEventListener("click", () => {
+
+    if (started) return;
+
+    started = true;
+
+    startBtn.disabled = true;
+
+    bgMusic.currentTime = 0;
+
+    bgMusic.play().catch(error => {
+
+        console.error("Unable to play music:", error);
+
+    });
+
+    openingScreen.classList.add("fade-out");
+
+    setTimeout(() => {
+
+        openingScreen.hidden = true;
+
+        scene.hidden = false;
+
+        startAnimation();
+
+    }, 800);
+
+});
+
+/* REPLAY */
+
+replay.addEventListener("click", () => {
+
+    clearInterval(walking);
+
+    timers.forEach(timer => clearTimeout(timer));
+
+    timers = [];
+
+    catContainer.classList.remove("walking");
+
+    sunflower.classList.remove("drop");
+
+    message.classList.remove("show");
+
+    replay.classList.remove("show");
+
+    creatorCredits.classList.remove("show");
+
+    cat.innerHTML = walkFrames[0];
+
+    bgMusic.currentTime = 0;
+
+    bgMusic.play().catch(console.error);
+
+    window.scrollTo(0, 0);
+
+    void catContainer.offsetWidth;
+
+    startAnimation();
+
+});
+
+</script>
+
+</body>
+</html>
