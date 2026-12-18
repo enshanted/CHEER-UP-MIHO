@@ -17,9 +17,8 @@ My boyfriend was having a bad day, so I wanted to cheer him up :D
 
 <div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-enshanted-91BF8A?style=for-the-badge&logo=github&logoColor=284B30)](https://github.com/enshanted)
+[![GitHub](https://img.shields.io/badge/GitHub-enshanted-284B30?style=for-the-badge&logo=github&logoColor=D5E8C8)](https://github.com/enshanted)
 
-[![Instagram](https://img.shields.io/badge/Instagram-enshanted__-91BF8A?style=for-the-badge&logo=instagram&logoColor=284B30)](https://www.instagram.com/enshanted_/)
+[![Instagram](https://img.shields.io/badge/Instagram-enshanted__-284B30?style=for-the-badge&logo=instagram&logoColor=D5E8C8)](https://www.instagram.com/enshanted_/)
 
 </div>
-
