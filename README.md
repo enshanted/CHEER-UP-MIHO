@@ -9,9 +9,9 @@
 
 [![CLICK THIS](https://img.shields.io/badge/Visit_Meshi!-9B0000?style=for-the-badge&logoColor=F5E6D8)](https://enshanted.github.io/CHEER-UP-MIHO/))
 
-</div>
-
 My boyfriend was having a bad day, and I wanted to cheer him up :D
+
+</div>
 
 ---
 <div align="center">
